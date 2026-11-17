@@ -8,7 +8,7 @@ strongest statements actually established.
 For every finite ground set $\iota$, every family $\mathcal F\subseteq2^\iota$, weights
 $x_i>0$ and $i\in\iota$ (notation in `lemmas.md`):
 
-1. $D_i=x_i(L_i-R_i)$; the sign of $D_i$ is independent of $x_i$.  *(Lemma 1, Lean-checked.)*
+1. $D_i=x_i(L_i-R_i)$; the sign of $D_i$ is independent of $x_i$.  *(Lemma 1; Lean file provided, build status in `results/verification_report.md`.)*
 2. $D_i\ge0\iff\mathbb P(i\in\mathcal R\mid\mathcal R\in\mathcal F)\ge x_i/(1+x_i)$
    for the product-random subset $\mathcal R$.  *(Lemma 2.)*
 3. If $\mathcal F$ is $p$-union-closed and $M\notin\mathcal F$, $|M|\ge p$, then

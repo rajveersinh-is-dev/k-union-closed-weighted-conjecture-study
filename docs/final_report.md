@@ -4,7 +4,8 @@
 
 **Promising but incomplete result.** The target conjecture (Phan, 2026) was correctly
 identified, its status verified as open, a dossier produced, three structural lemmas proved
-(one machine-checked), the known sufficient regimes reproduced with full proofs, and
+(with a Lean formalization file whose build status is disclosed), the known sufficient regimes
+reproduced with full proofs, and
 computational evidence gathered. The conjecture itself is **neither proved nor disproved**.
 
 ## 2. Problem identification
@@ -28,9 +29,9 @@ No claim of resolving the conjecture is made.
 ## 4. Proof audit
 
 Each lemma is proved line-by-line; exceptional case $x_i>0$ noted; the $p=2$ special case of
-Lemma 3 was corrected during review (recorded in `adversarial_reviews.md`). The only
-machine-verified component is the sign identity; its Lean build status must be read from the
-artifact. Remaining uncertainty: the general conjecture.
+Lemma 3 was corrected during review (recorded in `adversarial_reviews.md`). A Lean file for the
+sign identity is included, but no machine-verification claim is made unless the build log in
+`results/verification_report.md` records success. Remaining uncertainty: the general conjecture.
 
 ## 5. Novelty and significance
 

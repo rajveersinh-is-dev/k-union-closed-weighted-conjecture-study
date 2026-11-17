@@ -16,7 +16,7 @@
 | `python experiments/src/sharpness.py 5 3 1 180000` | UNSAT | no counterexample with $x_i=1$ |
 | `python experiments/src/sharpness.py 6 3 1 600000` | UNSAT | no counterexample to $C(6,3)$ with $x_i=1$ |
 | `python experiments/src/random_search.py 5 3 3000` (+ n=6,p=3,4) | no counterexample in ~3000 random families × 30 weight samples each | heuristic evidence only |
-| `cd formalization && lake env lean Conjecture.lean` | see below | machine check of Lemma 1 |
+| `cd formalization && lake build Mathlib` | first attempt interrupted during a slow 9117-file cache download; restarted with cache present. See "Lean status" below for the final outcome | machine check attempted, not claimed unless successful |
 
 ## Limitations
 
@@ -30,6 +30,7 @@
 ## Lean status
 
 The Lean file attempts a full `Finset.sum_bij` reindexing proof of `weighted_identity`.
-Its compile status must be read directly from `lake env lean Conjecture.lean`; if it does not
-compile, Lemma 1 still has the complete paper-and-pencil proof in `proofs/lemmas.md`, and the
-Lean file is supporting evidence whose failure is disclosed rather than concealed.
+Mathlib had to be fetched (9117 cache files) and the first build was interrupted mid-download;
+a second build was started with the cache present. A machine-check claim is made **only** if the
+final build log shows success; otherwise the Lean file is a failed supporting artifact, fully
+disclosed here, and Lemma 1 still has the complete paper proof in `proofs/lemmas.md`.

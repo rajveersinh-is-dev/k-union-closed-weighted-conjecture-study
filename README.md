@@ -8,7 +8,8 @@ conjecture. What is established here is:
 
 * a precise problem dossier and verified status report;
 * three **proved** structural lemmas about the weighted inequality (sign identity,
-  probabilistic reformulation, co-atom bound for $p\ge 3$), one of them machine-checked in Lean;
+  probabilistic reformulation, co-atom bound), with a Lean 4 formalization file whose
+  build status is disclosed in `results/verification_report.md`;
 * a self-contained reproduction, with full proofs and attribution, of the currently known
   general sufficient conditions;
 * **computational evidence** (exhaustive for $n\le 4$; Z3 UNSAT certificates for selected
