@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you reference this repository, cite the conjecture's originators (Phan, MathOverflow 481791/511338), not this partial investigation."
+title: "Partial investigation of a weighted inequality for k-union-closed families"
+type: software
+authors:
+  - family-names: "Research agent"
+    given-names: "Autonomous"
+version: 0.1.0
+description: "Formal lemmas, computational evidence, and dossier for an open conjecture. Not a resolution."

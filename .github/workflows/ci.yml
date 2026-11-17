@@ -1,0 +1,17 @@
+name: checks
+
+on: [push, pull_request]
+
+jobs:
+  experiments:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.14' }
+      - name: Install deps
+        run: pip install z3-solver
+      - name: Exhaustive n=4 check
+        run: python experiments/src/enumerate_small.py 4
+      - name: Disclose scope
+        run: echo "CI checks finite scripts only; mathematical correctness of the open conjecture is NOT established by CI."

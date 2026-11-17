@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+formalization/.lake/
+formalization/lake-manifest.json
+formalization/build/
+*.olean
+*.ilean
+.env
