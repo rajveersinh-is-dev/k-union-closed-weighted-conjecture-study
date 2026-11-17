@@ -61,7 +61,11 @@ depth: 5/10. Reproducibility: 8/10. Weighted ≈ **5.0/10** — NOT S-tier; cons
 
 ## 9. GitHub delivery
 
-Filled in after push (repository URL, visibility, branch, commit hash).
+Repository: `https://github.com/rajveersinh-is-dev/k-union-closed-weighted-conjecture-study`
+(PRIVATE), branch `main`, final commit `be4bb356a8557136b3e983a84f15d1af64c6293c`.
+Remote `refs/heads/main` verified equal to the local HEAD after push. Key paths:
+`paper/main.md`, `proofs/lemmas.md`, `formalization/Conjecture.lean`,
+`experiments/src/*`, `results/theorem_status.md`, `results/verification_report.md`.
 
 ## 10. Remaining work
 
