@@ -61,3 +61,23 @@ Weight `w(S) = ∏_{j∈S} x_j` (empty product 1). Define
 Small `p` with `p < 1 + ⌈log₂ n⌉` (in particular `p = 3` and `n ≥ 5`) — no published proof
 known to us. We investigate (a) counterexample search, (b) new sufficient thresholds,
 (c) exhaustive verification of small `(n,p)`.
+
+## Phases 4–15 — work performed and outcome
+
+* State-of-the-art map reconstructed from MO 481791 and MO 511338 (full text via StackPrinter).
+* Strategies generated: maximal-missing-set weighting, probabilistic reformulation, SMT search.
+* Proved Lemmas 1–5 in `proofs/lemmas.md`. Two initially overstated/incorrect statements were
+  corrected during review: Lemma 3(c) originally had a spurious `p≥3` restriction and a false
+  remark about `p=2`; the honest version holds for all `p≥2`.
+* Failed approaches preserved in `proofs/main_proof.md`:
+  (i) $|R_k|\le2^{p-1}-1$ is false (family $2^{[n-1]}\cup\{[n]\}$);
+  (ii) global $\alpha_i=1/x_i$ certificate fails for the same family at $p=3,n=5$;
+  (iii) free-real Z3 SMT timed out.
+* Computation: exhaustive $n=4$; Z3 UNSAT for $(5,3)$ at $x=1,2,3$ and $(6,3)$ at $x=1$;
+  randomized hunt negative. These are supporting evidence only.
+* Status re-verified by web search on 2026-11-17: MO 511338 still has no general solution.
+* Honest verdict: promising but incomplete; conjecture remains open. Repository created
+  privately and pushed; final hash recorded in `docs/final_report.md` and the final response.
+* Lean: a formalization of Lemma 1 is provided; it uses targeted imports after the full
+  `import Mathlib` proved too slow. Its compile outcome is reported truthfully in
+  `results/verification_report.md` — no machine-check claim is made unless it actually compiles.
