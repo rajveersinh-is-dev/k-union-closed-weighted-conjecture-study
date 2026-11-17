@@ -16,6 +16,7 @@
 | `python experiments/src/sharpness.py 5 3 1 180000` | UNSAT | no counterexample with $x_i=1$ |
 | `python experiments/src/sharpness.py 6 3 1 600000` | UNSAT | no counterexample to $C(6,3)$ with $x_i=1$ |
 | `python experiments/src/random_search.py 5 3 3000` (+ n=6,p=3,4) | no counterexample in ~3000 random families × 30 weight samples each | heuristic evidence only |
+| `python experiments/tests/test_basics.py` | 4/4 PASS | software correctness of the enumerator and a numeric check of Lemma 1 (not a proof of the conjecture) |
 | `cd formalization && lake build Mathlib` | first attempt interrupted during a slow 9117-file cache download; restarted with cache present. See "Lean status" below for the final outcome | machine check attempted, not claimed unless successful |
 
 ## Limitations
