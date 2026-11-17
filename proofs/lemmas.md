@@ -24,9 +24,12 @@ For $T\not\ni i$, $\mathbf1_{T\cup\{i\}\in\mathcal F}-\mathbf1_{T\in\mathcal F}=
 $T\notin\mathcal F,\ T\cup\{i\}\in\mathcal F$ (contributes to $L_i$), $=-1$ iff
 $T\in\mathcal F,\ T\cup\{i\}\notin\mathcal F$ (contributes to $R_i$), and $0$ otherwise. $\square$
 
-**Lean file:** `formalization/Conjecture.lean` (Lean 4 + mathlib), statement `weighted_identity`.
-We do **not** claim a machine check here; the actual build outcome is recorded in
-`results/verification_report.md`. The paper proof above stands independently.
+**Machine-checked:** `formalization/Conjecture.lean` (Lean 4.36.0 + mathlib v4.36.0), theorem
+`weighted_identity`. It compiles with no errors or warnings via
+`cd formalization && lake env lean Conjecture.lean`. The formalized statement uses the
+equivalent form with $A=\{T\subseteq[n]\setminus\{i\}:T\cup\{i\}\in\mathcal F\}$ and
+$B=\{T\subseteq[n]\setminus\{i\}:T\in\mathcal F\}$, i.e. $D_i=x_i(\sum_A w-\sum_B w)$;
+here $\sum_A w=L_i$ and $\sum_B w=R_i$.
 
 ---
 

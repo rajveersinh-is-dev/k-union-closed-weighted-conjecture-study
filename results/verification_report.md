@@ -17,7 +17,8 @@
 | `python experiments/src/sharpness.py 6 3 1 600000` | UNSAT | no counterexample to $C(6,3)$ with $x_i=1$ |
 | `python experiments/src/random_search.py 5 3 3000` (+ n=6,p=3,4) | no counterexample in ~3000 random families × 30 weight samples each | heuristic evidence only |
 | `python experiments/tests/test_basics.py` | 4/4 PASS | software correctness of the enumerator and a numeric check of Lemma 1 (not a proof of the conjecture) |
-| `cd formalization && lake build Mathlib` | first attempt interrupted during a slow 9117-file cache download; restarted with cache present. See "Lean status" below for the final outcome | machine check attempted, not claimed unless successful |
+| `cd formalization && lake build Mathlib.Data.Fintype.Sets Mathlib.Data.Finset.Basic Mathlib.Data.Finset.Powerset Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Basic.Real.Basic Mathlib.Tactic.Ring` | Build completed successfully (1940 jobs) | compiled the needed mathlib dependencies |
+| `cd formalization && lake env lean Conjecture.lean` | **clean exit, no errors/warnings** | machine check of the sign identity (Lemma 1) |
 
 ## Limitations
 
@@ -30,8 +31,11 @@
 
 ## Lean status
 
-The Lean file attempts a full `Finset.sum_bij` reindexing proof of `weighted_identity`.
-Mathlib had to be fetched (9117 cache files) and the first build was interrupted mid-download;
-a second build was started with the cache present. A machine-check claim is made **only** if the
-final build log shows success; otherwise the Lean file is a failed supporting artifact, fully
-disclosed here, and Lemma 1 still has the complete paper proof in `proofs/lemmas.md`.
+The Lean file `formalization/Conjecture.lean` proves `weighted_identity` by a
+`Finset.sum_bij` reindexing of the $S\ni i$ terms via $S\mapsto S\setminus\{i\}$, identifies
+the $i\notin S$ slice with a filtered powerset by extensionality, and closes with `ring`.
+It compiles with no errors or warnings. This is a genuine machine check of Lemma 1.
+Earlier drafts failed (wrong `sum_bij` argument order, `in` vs `∈` notation, a surjectivity
+argument using a non-surjective codomain); they were repaired, not concealed. Mathlib had to be
+fetched (9117 cache files); the full `import Mathlib` build was abandoned in favour of targeted
+imports (1940 jobs).

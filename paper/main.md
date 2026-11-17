@@ -36,8 +36,9 @@ Conventions: empty product $=1$; $x_i>0$ throughout; $\mathbf1$ denotes an indic
 
 **Theorem 1.** $D_i=x_i(L_i-R_i)$ for all $i$; hence $\operatorname{sgn}D_i$ is independent of $x_i$.
 
-*Proof.* See `proofs/lemmas.md`, Lemma 1. A Lean file is provided in `formalization/`; its build
-status is reported in `results/verification_report.md` and no machine-check claim is made here. $\square$
+*Proof.* See `proofs/lemmas.md`, Lemma 1. The identity is also machine-checked in Lean 4
+(`formalization/Conjecture.lean`, compiles cleanly with mathlib v4.36.0) via an independent
+filtered-powerset reindexing argument. $\square$
 
 **Theorem 2.** With $q_i=x_i/(1+x_i)$ and $\mathcal R$ the $q$-product-random subset,
 $D_i\ge0\iff\mathbb P(i\in\mathcal R\mid\mathcal R\in\mathcal F)\ge q_i$.

@@ -3,7 +3,7 @@
 | claim | category | status |
 |---|---|---|
 | Target conjecture C (Phan 2026) | conjecture | OPEN (not resolved here) |
-| Lemma 1 sign identity | proved theorem | Proved in full; Lean file provided (build status in verification report) |
+| Lemma 1 sign identity | proved theorem | Proved in full; machine-checked in Lean 4 (clean compile) |
 | Lemma 2 probabilistic form | proved theorem | Proved in full |
 | Lemma 3 missing-set structure / co-atom bound | proved theorem | Proved in full |
 | Lemma 4 $x_i\ge n-1$ regime | known result (attributed) | Proved here, self-contained |

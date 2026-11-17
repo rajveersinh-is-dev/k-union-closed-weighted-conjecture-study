@@ -78,6 +78,8 @@ known to us. We investigate (a) counterexample search, (b) new sufficient thresh
 * Status re-verified by web search on 2026-11-17: MO 511338 still has no general solution.
 * Honest verdict: promising but incomplete; conjecture remains open. Repository created
   privately and pushed; final hash recorded in `docs/final_report.md` and the final response.
-* Lean: a formalization of Lemma 1 is provided; it uses targeted imports after the full
-  `import Mathlib` proved too slow. Its compile outcome is reported truthfully in
-  `results/verification_report.md` — no machine-check claim is made unless it actually compiles.
+* Lean: Lemma 1 was formalized in `formalization/Conjecture.lean`. Full `import Mathlib` was
+  too slow, so targeted imports were used. The first two drafts failed to compile for concrete
+  reasons (notation `in` vs `∈`; `Finset.sum_bij` argument order; a non-surjective codomain);
+  these were repaired and the final file compiles cleanly (`lake env lean Conjecture.lean`).
+  Lemma 1 is therefore machine-checked. No claim is made that the conjecture itself is verified.

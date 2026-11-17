@@ -36,8 +36,9 @@ sources checked.
 2. **Objection (severity: medium).** Lemma 2's derivation must handle $x_i>0$ and the partition
    function carefully. — *Resolved*: hypotheses $x_i>0$ stated; proof given via Lemma 1.
 3. **Objection (severity: medium).** Lemma 1 is only machine-checked if Lean compiles. —
-   *Open until build finishes*: if `lake env lean Conjecture.lean` fails, the file is a failed
-   supporting artifact and the disclosure in `verification_report.md` applies.
+   *Resolved*: after repairing three concrete Lean errors (sum_bij argument order, `∈` notation,
+   surjectivity codomain), `lake env lean Conjecture.lean` compiles cleanly; the first draft's
+   defects are recorded in `results/verification_report.md`.
 4. **Objection (severity: low).** Enumerator's weight uses Python ints exactly; fine.
 
 ---
